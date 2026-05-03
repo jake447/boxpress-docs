@@ -1,0 +1,53 @@
+---
+title: Online storefront
+description: Configure shipping zones, age-gate the homepage, and accept orders online without getting deplatformed.
+category: Selling
+lastUpdated: "2026-05-03"
+order: 2
+---
+
+# Online storefront
+
+Your storefront lives at `yourshop.boxpress.io` by default. You can map a custom domain (`shop.yourname.com`) at any time from **Settings → Domain**.
+
+## Age gate
+
+Every Boxpress storefront enforces a hard age gate before any product page renders. The gate asks for date of birth and stores the result in a signed cookie for 30 days. Browsers can be cleared, so we re-prompt on suspicion (new IP, new user-agent, or new device).
+
+This is a legal requirement in every state. Don't disable it.
+
+## Shipping zones
+
+Boxpress ships nationally by default, with state restrictions baked in. Cigars cannot ship to:
+
+- **Massachusetts** (full ban on online tobacco sales)
+- **Utah**, **Maine**, **Vermont**, **South Dakota** (additional restrictions, varies by product)
+- Locked-down PO boxes
+
+Configure your active zones at **Settings → Shipping**. We pre-select the legal default; you can opt out of more states but cannot opt into banned ones.
+
+## Carriers
+
+We integrate with USPS, UPS, and FedEx via EasyPost. **Cigars require an adult signature on delivery.** Boxpress tags every shipment with the carrier's adult-signature service code. This bumps shipping cost by $5 to $7 per package, which you can pass to the customer or eat.
+
+<Callout type="info" title="Carrier policies change quickly">
+USPS started enforcing the PACT Act ban on cigarette shipments in 2021 and threatens to add cigars regularly. Keep UPS and FedEx as backups even if USPS is your primary today.
+</Callout>
+
+## Custom domain setup
+
+<Steps>
+<Step title="Buy your domain">
+Use any registrar. Cloudflare is our recommendation because of free SSL and DNS that propagates fast.
+</Step>
+<Step title="Point CNAME at Boxpress">
+Add a CNAME record: `shop` -> `tenants.boxpress.io`. Cloudflare can set this in 30 seconds.
+</Step>
+<Step title="Add the domain in Boxpress">
+Settings -> Domain -> Add domain. Type the full URL. We provision an SSL certificate via Let's Encrypt within five minutes.
+</Step>
+</Steps>
+
+## Storefront analytics
+
+Page views, conversion, average order value, and top products live at **Reports → Storefront**. We don't use Google Analytics out of the box because Google has been known to flag tobacco advertisers; we run our own privacy-first analytics on every storefront.

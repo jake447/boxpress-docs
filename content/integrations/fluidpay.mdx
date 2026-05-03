@@ -1,0 +1,59 @@
+---
+title: FluidPay (payment processing)
+description: Connect FluidPay for in-person and online card processing on tobacco-friendly rails.
+category: Integrations
+lastUpdated: "2026-05-03"
+order: 3
+---
+
+# FluidPay (payment processing)
+
+FluidPay is the only payment processor we recommend for tobacco. Stripe, Square, PayPal, and Shopify Payments all prohibit tobacco in their TOS and shut down accounts on detection. FluidPay processes tobacco openly and has the merchant agreements to back it up.
+
+## Open a merchant account
+
+You apply for a FluidPay merchant account before you process a single dollar. The application is heavier than Stripe's because it goes through real underwriting.
+
+<Steps>
+<Step title="Apply at fluidpay.com">
+Click "Open a merchant account." The application asks for business docs, EIN, owner SSN, processing volume estimate, and a tobacco license.
+</Step>
+<Step title="Underwriting review">
+FluidPay's risk team reviews. Average turnaround is 5-7 business days. You may be asked for clarifications.
+</Step>
+<Step title="Receive your merchant ID">
+Once approved, you get a merchant ID and API credentials.
+</Step>
+<Step title="Paste credentials into Boxpress">
+Settings -> Integrations -> FluidPay. Paste the merchant ID, API key, and shared secret. Test in sandbox; flip to production.
+</Step>
+</Steps>
+
+<Callout type="warning" title="Underwriting can ask hard questions">
+Be ready for "what's your average ticket size?", "what's your refund rate?", and "have you been deplatformed before?" Answer honestly. FluidPay knows the industry and won't penalize a legit shop with a Shopify or Square scar.
+</Callout>
+
+## Rates and fees
+
+FluidPay's rate card for cigar/tobacco merchants:
+
+- Card-present: 2.4% + $0.10 per transaction
+- Card-not-present (online): 3.0% + $0.30 per transaction
+- Monthly fee: $25
+- Chargeback: $25 per dispute
+
+These are baseline. Volume tiers kick in around $50K/month. Negotiate.
+
+## Hardware
+
+FluidPay supports the PAX A920 Pro for in-person. We sell them bundled with a Boxpress POS terminal for $1,200. Can also bring your own.
+
+## Refunds
+
+Refund a card through Boxpress at **Orders -> [order] -> Refund**. We talk to FluidPay; the customer's card is credited within 3-5 business days. Partial refunds are supported.
+
+## Chargebacks
+
+Chargebacks come into Boxpress at **Orders -> Chargebacks**. You have 7 days to upload evidence (signed delivery confirmation, customer email correspondence, age verification record). FluidPay forwards your packet to the issuing bank.
+
+For tobacco, age verification record is the strongest evidence. Always include it.

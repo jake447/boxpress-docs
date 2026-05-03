@@ -1,0 +1,12 @@
+{
+  "title": "Compliance",
+  "icon": "shield",
+  "order": 4,
+  "description": "Age verification, PACT Act filings, OTP tax, and licenses.",
+  "articles": [
+    { "slug": "age-verification", "title": "Age verification setup" },
+    { "slug": "pact-act", "title": "PACT Act filings" },
+    { "slug": "otp-filings", "title": "OTP tax filings" },
+    { "slug": "license-tracking", "title": "License tracking" }
+  ]
+}

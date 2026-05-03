@@ -1,0 +1,61 @@
+---
+title: Resend (transactional email)
+description: Configure Resend for receipts, shipping notifications, low-stock alerts, and event RSVPs.
+category: Integrations
+lastUpdated: "2026-05-03"
+order: 2
+---
+
+# Resend (transactional email)
+
+Boxpress sends transactional email through Resend by default. You bring an API key and a verified sending domain; we handle the rest.
+
+We picked Resend because: clean API, good deliverability for tobacco-adjacent content (which SendGrid and Mailgun increasingly hate), and reasonable pricing.
+
+## Verify your sending domain
+
+You must send from a domain you own. `noreply@boxpress.io` doesn't fly because it's not yours.
+
+<Steps>
+<Step title="Sign up at resend.com">
+Free tier covers 3,000 emails/month and 1 verified domain.
+</Step>
+<Step title="Add your domain">
+Resend -> Domains -> Add. Type `boxpress.yourname.com` (or whichever subdomain you want to send from).
+</Step>
+<Step title="Add the DNS records">
+Resend gives you SPF, DKIM, and a return-path record. Add them to your DNS (Cloudflare is easiest). Verification usually completes in 15 minutes.
+</Step>
+<Step title="Paste API key into Boxpress">
+Settings -> Integrations -> Resend. Paste the API key. Set sender name and from-address. Save.
+</Step>
+</Steps>
+
+## Email types
+
+Boxpress sends:
+
+- **Order receipts** — every POS, online, and wholesale sale.
+- **Shipping notifications** — with tracking when a label is generated.
+- **Wholesale invoices** — for net-terms accounts.
+- **Drop notifications** — when a customer subscribed to "Notify me" gets their shot.
+- **Low-stock alerts** — to your operations team.
+- **Event RSVPs** — confirmations and reminders.
+- **Age verification** — manual review prompts.
+- **License renewal reminders** — 90/60/30/7 days out.
+
+All are templated and brand-styled to match your storefront.
+
+## Customize templates
+
+Settings -> Email templates. Each email type has a template you can edit in the studio. Live preview, brand-token-aware, and supports MJML if you prefer hand-coding.
+
+## Deliverability tips
+
+- **Warm up** — if you're new to a sending domain, start with low volume and ramp. Resend's reputation system penalizes cold-blast launches.
+- **Stay transactional** — promotional emails (drop announcements, event invites) should go through a separate marketing tool. Don't use Resend for those.
+- **Watch the bounce rate** — over 5% bounce is a deliverability red flag. Clean your list at **Audience -> Suppress bounces**.
+
+<Callout type="warning" title="Marketing email is a separate tool">
+Resend is for transactional (a customer expects this email because they did a thing). Marketing email (newsletters, drop announcements) should go through Klaviyo, ConvertKit, or similar. Don't conflate the two; you'll torch your sender reputation.
+</Callout>

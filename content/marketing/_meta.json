@@ -1,0 +1,11 @@
+{
+  "title": "Marketing",
+  "icon": "megaphone",
+  "order": 5,
+  "description": "Proof Points, events, and PDF Studio for cigar brands.",
+  "articles": [
+    { "slug": "proof-points", "title": "Proof Points workflows" },
+    { "slug": "events", "title": "Lounge events and RSVPs" },
+    { "slug": "pdf-studio", "title": "PDF Studio for brand marketing" }
+  ]
+}

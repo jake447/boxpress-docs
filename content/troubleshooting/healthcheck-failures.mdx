@@ -1,0 +1,51 @@
+---
+title: Healthcheck failures
+description: Diagnose and fix Boxpress healthcheck failures across web, database, payment, and email surfaces.
+category: Troubleshooting
+lastUpdated: "2026-05-03"
+order: 1
+---
+
+# Healthcheck failures
+
+Boxpress runs synthetic healthchecks every 60 seconds against every tenant. The dashboard at **Settings -> System health** shows the last 24 hours. When something goes red, here's how to debug.
+
+## Web healthcheck (red)
+
+The web check loads `https://yourshop.boxpress.io/api/health` and expects HTTP 200 with a JSON body. If it's red:
+
+- **DNS issue** — your custom domain isn't resolving. Verify the CNAME at your DNS provider.
+- **SSL expired** — Let's Encrypt didn't renew. Boxpress auto-renews, but if your DNS recently changed it can miss a renewal. Force a renewal at **Settings -> Domain -> Renew SSL**.
+- **Tenant suspended** — billing failed and we paused the storefront. Check **Settings -> Billing**.
+
+## Database healthcheck (red)
+
+The DB check runs a `SELECT 1` against your tenant's database connection. If red:
+
+- **Migration in progress** — we're rolling out a schema change. Check status.boxpress.io. Usually clears within 5 minutes.
+- **Connection pool exhausted** — your traffic spiked and outpaced your pool. We auto-scale, but a sudden 10x spike can blip. Falls back to green within 30 seconds.
+- **Tenant DB unreachable** — rare, usually a regional outage. We're paged automatically.
+
+## Payment healthcheck (red)
+
+The payment check pings FluidPay's status endpoint and verifies your merchant credentials.
+
+- **FluidPay outage** — check status.fluidpay.com.
+- **Credentials expired** — FluidPay rotates credentials every 90 days. Re-paste at **Settings -> Integrations -> FluidPay**.
+- **Merchant frozen** — FluidPay placed a temporary hold on your account. Check your FluidPay portal for the reason; usually a chargeback ratio spike or a docs request.
+
+## Email healthcheck (red)
+
+The email check sends a heartbeat through Resend.
+
+- **Resend API key invalid** — re-paste at **Settings -> Integrations -> Resend**.
+- **Sending domain unverified** — check your DNS records.
+- **Rate limited** — you hit your Resend monthly quota. Upgrade your Resend plan.
+
+<Callout type="info" title="Set up alerting">
+Settings -> Notifications -> Healthcheck alerts. Route red events to Slack, email, or SMS. Don't wait until a customer tells you the storefront is down.
+</Callout>
+
+## Escalation
+
+If a healthcheck has been red for over 5 minutes and you can't identify the cause, page support at `support@boxpress.io` with the timestamp and the affected check. We can usually resolve within 30 minutes during business hours, faster on weekends.

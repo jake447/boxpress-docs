@@ -1,0 +1,51 @@
+---
+title: Drops and allocation
+description: Run a limited cigar release with allocation rules, queue, and customer-fair purchase limits.
+category: Selling
+lastUpdated: "2026-05-03"
+order: 4
+---
+
+# Drops and allocation
+
+A drop is a scheduled release of limited inventory at a specific time. Think a 200-box run of a small-batch cigar that opens at noon Friday. Boxpress treats drops as a first-class object so you don't have to fake it with a regular product.
+
+## Create a drop
+
+Marketing -> Drops -> New drop.
+
+- **Product** — the cigar(s) included in the drop. Often a single SKU, sometimes a bundle.
+- **Drop time** — UTC, but we show local. Plan for a Friday noon drop in your time zone.
+- **Total units** — the hard cap. Boxpress will not sell beyond this, even on race conditions.
+- **Per-customer limit** — usually 1 box or 2 boxes. Hard-capped at the customer level (account, payment method, shipping address).
+- **Eligibility** — public, members-only, or wholesale-only.
+
+<Callout type="info" title="Why per-customer limits matter">
+Bots and resellers will hit drops harder than your real customers. A 1-box-per-account, 1-box-per-card, 1-box-per-shipping-address rule stops 90% of the abuse without annoying your regulars.
+</Callout>
+
+## The drop page
+
+Boxpress generates a dedicated drop page at `yourshop.boxpress.io/drops/[slug]`. Before the drop opens, the page shows a countdown and a CTA to "Notify me." When the drop opens, the CTA becomes "Add to cart."
+
+If you sell out, the page shows a sold-out state with "Notify me of the next drop."
+
+## Queue mode
+
+For very-high-demand drops (over 5x oversubscribed), enable **queue mode** at **Drops -> Settings**. Customers join a virtual queue when they hit the page; we admit them in batches of 50 every 10 seconds. This prevents your storefront from melting and gives every customer a fair shot.
+
+## Allocation for wholesale
+
+If you're a brand allocating limited cigars to retailers, use **Wholesale -> Allocations** instead. You assign quantities per retailer in advance; they confirm or pass; the remainder rolls to the next tier.
+
+<Steps>
+<Step title="Build the allocation list">
+Pick which retailers get the cigar and how much each gets. Boxpress can suggest based on prior order history.
+</Step>
+<Step title="Send invitations">
+Retailers see the offer in their portal and have 48 hours to confirm.
+</Step>
+<Step title="Auto-roll the unclaimed">
+Anything not confirmed in 48 hours rolls to your B-list, then C-list, then to retail.
+</Step>
+</Steps>

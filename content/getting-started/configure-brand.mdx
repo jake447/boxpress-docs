@@ -1,0 +1,49 @@
+---
+title: Configure your brand
+description: Upload your logo, pick brand colors, set typography, and choose a storefront layout that matches your shop.
+category: Getting Started
+lastUpdated: "2026-05-03"
+order: 2
+---
+
+# Configure your brand
+
+Boxpress storefronts are themed per tenant. You bring a logo, two colors, and a font choice; we render every customer-facing surface (online store, wholesale portal, lounge map, email receipts) in those marks. This guide takes about fifteen minutes.
+
+Head to **Settings → Brand**.
+
+## Logo and favicon
+
+Upload your primary logo at **Brand → Logo**. We accept SVG, PNG, and JPG up to 2 MB. SVG is strongly preferred because we render the logo at six different sizes (header, footer, receipts, PDF exports, OG image, favicon) and a vector scales cleanly to all of them.
+
+If you only have a raster logo, supply a 1024x1024 transparent PNG. Boxpress generates the favicon and Apple touch icon automatically.
+
+<Callout type="warning" title="Watch your transparent backgrounds">
+If your logo has a white box around it, it will look fine on a white storefront and terrible on the dark email-receipt template. Either supply a transparent PNG or two versions (one for light, one for dark).
+</Callout>
+
+## Color tokens
+
+Boxpress uses a six-token system: `primary`, `accent`, `background`, `foreground`, `muted`, `border`. You set the first two; we derive the rest based on the theme mode (light or dark).
+
+A safe default for a tobacco shop is a deep brown primary (`#5B3D1F` or similar) and a warm gold accent (`#C9A86A`). For a lounge, push darker. For a brand, you'll usually have a brand book to follow.
+
+## Typography
+
+Three font slots: display (headlines), serif (section heads, body emphasis), and sans (body, UI). The defaults are Cormorant Garamond, Source Serif 4, and Inter, all served from Google Fonts.
+
+You can swap any of them at **Brand → Typography**. We support every Google font and any custom font you upload as a WOFF2.
+
+## Storefront layout
+
+Pick from three layouts:
+
+- **Classic** — traditional cigar shop, hero image, product grid below.
+- **Editorial** — magazine-style with featured stories above the product grid. Best for brands.
+- **Sparse** — minimal, large product imagery, less copy. Best for lounges that sell mostly in person.
+
+You can change layout any time without losing content.
+
+## Save and preview
+
+Hit **Save**, then click **Preview storefront** in the top-right. Boxpress opens your storefront in a new tab with the changes applied. Customers see the new look immediately; there is no separate publish step.

@@ -1,0 +1,55 @@
+---
+title: Suppliers and purchase orders
+description: Manage your supplier relationships, draft purchase orders, and receive against them when the box arrives.
+category: Operations
+lastUpdated: "2026-05-03"
+order: 2
+---
+
+# Suppliers and purchase orders
+
+A supplier in Boxpress is anyone you buy from: distributors (Phillips & King, House of Oxford), brands direct (Padron, Arturo Fuente), or your own brand if you self-distribute. Operations -> Suppliers.
+
+## Add a supplier
+
+Required fields: business name, primary contact, email, phone, payment terms (Net 30 is most common). Optional: rep name, sales territory, EDI account number.
+
+You can attach a default tax-exempt resale certificate per supplier so it auto-attaches to new purchase orders.
+
+## Draft a PO
+
+Operations -> Purchase orders -> New PO.
+
+<Steps>
+<Step title="Pick the supplier">
+Boxpress pre-fills payment terms, ship-to (your default location), and the rep contact.
+</Step>
+<Step title="Add line items">
+Search by SKU or paste a CSV. Each line item gets quantity, cost per unit, and target arrival date.
+</Step>
+<Step title="Apply discounts and freight">
+Cigar distributors love a deep dating-and-discount structure. Apply a percentage or flat dollar discount per line, then add freight as a separate line.
+</Step>
+<Step title="Submit">
+Boxpress emails the PO PDF to the supplier and stores it in the order.
+</Step>
+</Steps>
+
+## Receiving
+
+When the box shows up, go to **Operations -> Purchase orders -> [PO] -> Receive**.
+
+- Scan or check off each SKU as it arrives.
+- Note short-shipped lines (we got 4 boxes, expected 5).
+- Note damages.
+- Hit **Receive** to commit the inventory increment.
+
+If the supplier's invoice differs from the PO, log the variance. Boxpress will hold the AP entry for your accountant's review.
+
+<Callout type="warning" title="Cigars age in transit">
+Inspect the humidity of every received box. If a box arrived dry (under 60% RH), photograph it, note in the receiving record, and contact the supplier same-day for replacement or credit. Most distributors have a 7-day damage window.
+</Callout>
+
+## Reorder suggestions
+
+Operations -> Reorder suggestions runs every night. We look at sell-through rate, lead time, and current on-hand to suggest what to reorder. You confirm, edit quantities, and one-click create a draft PO.

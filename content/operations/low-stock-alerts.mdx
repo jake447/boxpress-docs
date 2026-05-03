@@ -1,0 +1,39 @@
+---
+title: Low-stock alerts
+description: Get notified before you run out of a popular cigar, with thresholds and per-SKU overrides.
+category: Operations
+lastUpdated: "2026-05-03"
+order: 3
+---
+
+# Low-stock alerts
+
+Boxpress sends a daily low-stock email at 7am local time listing every SKU under its threshold. You can also slack-webhook the alerts or have them appear in the admin dashboard.
+
+## Set the global threshold
+
+Settings -> Operations -> Low-stock threshold.
+
+The default is 10 units for singles, 2 units for boxes. For most shops this is the right starting point. Adjust per category if your sell-through varies wildly (a slow-moving exotic blend might need a threshold of 1; a daily smoker needs 25).
+
+## Per-SKU overrides
+
+For your top 50 sellers, set per-SKU thresholds at the product level. **Storefront -> Products -> [SKU] -> Inventory -> Low-stock threshold**. This overrides the global default.
+
+<Callout type="tip" title="Use historical sell-through to set thresholds">
+Reports -> Inventory turn shows weekly sell-through per SKU. Set your low-stock threshold to (weekly sell-through) x (supplier lead time in weeks) + 1. That's a healthy buffer.
+</Callout>
+
+## Notifications
+
+Pick where alerts go at **Settings -> Notifications -> Low stock**.
+
+- **Email** — daily digest at 7am.
+- **Slack** — instant on threshold cross. Requires a Slack webhook URL.
+- **In-app** — banner on the admin dashboard.
+
+You can route different categories to different channels. (Premium box-only SKUs to your buyer's email; daily smokers to the floor manager's Slack.)
+
+## Reorder shortcut
+
+Every low-stock alert includes a **Create PO** button. Click it, pick the supplier, and Boxpress drafts a PO with the suggested quantity pre-filled. Two clicks from "we're low" to "PO sent."

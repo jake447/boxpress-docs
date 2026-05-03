@@ -1,0 +1,52 @@
+---
+title: Mapbox (lounge maps)
+description: Wire your Mapbox account to power the public lounge map and rep visit routing.
+category: Integrations
+lastUpdated: "2026-05-03"
+order: 1
+---
+
+# Mapbox (lounge maps)
+
+Boxpress uses Mapbox for any rendered map: the public lounge directory, the brand portal's "find a retailer" map, and the internal rep visit routing tool. You bring a Mapbox account; we use your token.
+
+## Why bring your own token
+
+Mapbox bills per map load. We could pool all tenants under our token, but that means one tenant's traffic spike bills all of us. Bring-your-own keeps your costs predictable and your usage visible.
+
+The free tier is generous: 50,000 map loads per month. Most lounges and brands stay free forever.
+
+## Get a token
+
+<Steps>
+<Step title="Sign up at mapbox.com">
+Free account. Confirm email.
+</Step>
+<Step title="Create a public access token">
+Account -> Tokens -> Create a token. Name it "Boxpress production." Scopes: styles:read, fonts:read, datasets:read.
+</Step>
+<Step title="Restrict by URL">
+Add URL restrictions for `*.boxpress.io` and your custom domains. Prevents token theft.
+</Step>
+<Step title="Paste into Boxpress">
+Settings -> Integrations -> Mapbox. Paste the token. Save.
+</Step>
+</Steps>
+
+## Lounge map setup
+
+Once the token is connected, enable the public lounge map at **Settings -> Storefront -> Enable lounge map**. The map appears at `yourshop.boxpress.io/lounges` and shows every location you've created (or every retailer in your brand portal, if you're a brand).
+
+Style options:
+
+- **Light**, **Dark**, **Outdoors**, or **Custom** (paste a Mapbox style URL)
+- Marker style — pin, circle, or custom SVG
+- Default zoom — usually 11-13 for city-level
+
+## Rep visit routing
+
+For brands with field reps, Mapbox powers the route optimizer. Reps load their day's stops, hit Optimize, and Mapbox returns a tour with turn-by-turn directions. This costs per directions API call, so it's metered separately on your Mapbox account.
+
+<Callout type="info" title="Watch your usage">
+Heavy directions API usage can blow past the free tier. Set a Mapbox spending alert at $50 to catch surprises.
+</Callout>

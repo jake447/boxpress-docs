@@ -1,0 +1,49 @@
+---
+title: Stripe (SaaS billing)
+description: Stripe handles your Boxpress subscription itself. You don't run cigar sales through Stripe.
+category: Integrations
+lastUpdated: "2026-05-03"
+order: 4
+---
+
+# Stripe (SaaS billing)
+
+Boxpress uses Stripe to bill **us**, not your customers. Your monthly Boxpress subscription, hardware purchases, and add-on services run through Stripe. Your cigar sales go through FluidPay.
+
+This page exists because the distinction confuses people on day one.
+
+## What Stripe handles
+
+- Your monthly Boxpress subscription
+- One-time purchases of POS hardware, dedicated terminals, etc.
+- Add-on services (managed PACT filing, custom theme work)
+- Trial-to-paid conversion
+
+## What Stripe does NOT handle
+
+- Customer payments for cigars
+- Wholesale invoicing
+- Anything involving tobacco SKUs
+
+If you tried to run cigar sales through Stripe, your Stripe account would be flagged within a week and frozen, regardless of where Boxpress sits in the architecture.
+
+<Callout type="warning" title="Don't add Stripe as a payment method">
+Boxpress's POS and online checkout deliberately do not expose Stripe as a payment option for customer transactions. If you've integrated Stripe yourself somehow (custom code, webhook, etc.), unwind it. We've seen merchants get frozen for clever workarounds.
+</Callout>
+
+## Update your billing card
+
+Settings -> Billing. Your current Stripe portal link is here. Update card, see invoices, change plans.
+
+## Plans
+
+- **Starter** — $99/month, single location, up to $25K/month in sales
+- **Growth** — $299/month, up to 3 locations, up to $250K/month in sales
+- **Scale** — $999/month, unlimited locations, no sales cap, includes managed PACT filing
+- **Enterprise** — custom
+
+Switch plans any time at **Settings -> Billing -> Change plan**. Upgrades are immediate; downgrades happen at the next billing cycle.
+
+## Invoices
+
+Every invoice is auto-emailed to your billing contact and archived at **Settings -> Billing -> Invoices**. Stripe-issued, audit-ready, ready to hand to your accountant.

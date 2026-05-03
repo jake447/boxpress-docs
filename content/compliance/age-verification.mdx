@@ -1,0 +1,59 @@
+---
+title: Age verification setup
+description: Configure age gates for online and POS, pick a verification provider, and stay legal in every state you ship to.
+category: Compliance
+lastUpdated: "2026-05-03"
+order: 1
+---
+
+# Age verification setup
+
+Selling tobacco online requires real age verification, not a "click yes if you're 21" checkbox. Boxpress wires you to one of three certified providers and runs the check at order placement. This guide walks the setup.
+
+## What "age verification" actually means
+
+The PACT Act and most state laws require that the seller verify the buyer is 21+ using a third-party data source (credit bureau, public records). A self-attested checkbox is not sufficient and gets shops shut down regularly.
+
+Three providers are certified for tobacco in the US:
+
+- **AgeChecker.net** — the cheapest, $0.10 per check, slowest UX (full re-verify on every order)
+- **Veratad** — middle pricing, $0.18 per check, decent UX
+- **AgeID** — most expensive, $0.30 per check, best UX (one-time verify, signed token reused)
+
+Boxpress integrates with all three. Pick at **Settings -> Compliance -> Age verification provider**.
+
+<Callout type="warning" title="Pick AgeID if your AOV is over $200">
+The friction savings are worth the per-check cost. AgeChecker re-prompting on every order kills repeat purchase rate by 12-18% in our data.
+</Callout>
+
+## Configure the storefront age gate
+
+The storefront age gate is always-on and can't be disabled. You can customize:
+
+- **Minimum age** — defaults to 21 (federal). Some states are 18 still for some products; we don't recommend going below 21 for any tobacco.
+- **Reset window** — how long the cookie lives before re-prompting. Defaults to 30 days. Don't go above 60.
+- **Copy and styling** — match your brand voice and colors.
+
+## Configure the order verification
+
+This is the real check. At checkout (or at order-confirm for marketplace flows), Boxpress hands the order to your selected provider with the customer's name, date of birth, and shipping address. The provider returns:
+
+- **Verified** — order proceeds.
+- **Failed** — customer is prompted to upload an ID photo. We hand the photo to the provider for manual review (24-48 hour SLA).
+- **Hard fail** — refund and reject. No appeal.
+
+<Steps>
+<Step title="Get API credentials from the provider">
+Sign up at the provider's site, get an API key and webhook secret. They'll ask for your business license and DEA tobacco registration.
+</Step>
+<Step title="Paste credentials into Boxpress">
+Settings -> Integrations -> [provider]. Paste the API key, webhook URL, and shared secret.
+</Step>
+<Step title="Test with a sandbox order">
+Provider sandbox accepts test names like "Test Pass" and "Test Fail" to simulate both outcomes. Verify both branches work.
+</Step>
+</Steps>
+
+## Logs and audits
+
+Every verification attempt is logged at **Compliance -> Age verification log**. Retain these for a minimum of 4 years per FDA guidance. Boxpress retains them indefinitely; export a CSV from the log page if your auditor asks.

@@ -1,0 +1,55 @@
+---
+title: Your first login
+description: Sign into Boxpress for the first time, set up two-factor auth, and orient yourself in the admin.
+category: Getting Started
+lastUpdated: "2026-05-03"
+order: 1
+---
+
+# Your first login
+
+Welcome to Boxpress. This guide walks you through your first login, gets two-factor authentication turned on, and shows you what each section of the admin does. Plan on about ten minutes start to finish.
+
+When your account is provisioned, you receive a one-time invite email from `noreply@boxpress.io`. The link is good for 24 hours. If it expires before you use it, ask whoever onboarded you to resend it from **Settings → Team → Pending invites**.
+
+## Set your password
+
+The invite link drops you into a password setup screen. We require a minimum of 12 characters with at least one number and one symbol. Boxpress hashes everything with bcrypt at 12 rounds, so even our engineers can't see what you typed.
+
+<Callout type="tip" title="Use a password manager">
+1Password, Bitwarden, or Apple Keychain. Anything that generates a 24-character random string. We see real intrusion attempts on tobacco accounts, so do not reuse a password from another service.
+</Callout>
+
+## Turn on two-factor authentication
+
+After your first login, Boxpress prompts you to enable 2FA. We support TOTP (Google Authenticator, Authy, 1Password, Yubico Authenticator). SMS is intentionally not supported because of SIM-swap risk on accounts that move money.
+
+<Steps>
+<Step title="Open your authenticator app">
+On your phone, open Google Authenticator or whichever TOTP app you use.
+</Step>
+<Step title="Scan the QR code">
+Boxpress shows a QR code on screen. Scan it. Your authenticator generates a six-digit code.
+</Step>
+<Step title="Confirm the code">
+Type the six-digit code back into Boxpress to confirm setup. Save the recovery codes you're given to a password manager.
+</Step>
+</Steps>
+
+## Tour the admin
+
+The left rail in Boxpress is grouped by job to be done.
+
+- **Storefront** is where you manage products, collections, and what customers see online.
+- **Orders** is the inbox of every transaction across POS, online, and wholesale.
+- **Operations** holds inventory, suppliers, locations, and purchase orders.
+- **Compliance** is the home of age verification logs, PACT Act reports, and OTP filings.
+- **Marketing** is Proof Points, events, and the PDF Studio.
+- **Reports** rolls up sales, taxes, and inventory turn.
+- **Settings** is everything else.
+
+<ScreenshotPlaceholder caption="Boxpress admin overview with the left navigation expanded" />
+
+## What's next
+
+You're logged in. Next, [configure your brand](/docs/getting-started/configure-brand) so the storefront looks like yours, then [add your first products](/docs/getting-started/add-first-products).

@@ -1,0 +1,11 @@
+{
+  "title": "Operations",
+  "icon": "boxes",
+  "order": 3,
+  "description": "Inventory, suppliers, locations, and low-stock alerts.",
+  "articles": [
+    { "slug": "inventory", "title": "Inventory management" },
+    { "slug": "suppliers", "title": "Suppliers and purchase orders" },
+    { "slug": "low-stock-alerts", "title": "Low-stock alerts" }
+  ]
+}

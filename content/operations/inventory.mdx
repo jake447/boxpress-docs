@@ -1,0 +1,52 @@
+---
+title: Inventory management
+description: Track cigar inventory across humidors, locations, and box-versus-single counts without losing your mind.
+category: Operations
+lastUpdated: "2026-05-03"
+order: 1
+---
+
+# Inventory management
+
+Boxpress tracks inventory at three levels: **product** (the SKU), **variant** (single, 5-pack, box), and **location** (humidor, off-site warehouse, lounge bar). Stock counts roll up automatically; you only ever adjust at the location level.
+
+## How counts work
+
+When you sell a single cigar from a box of 25, Boxpress decrements:
+
+- The single variant by 1
+- The box variant by 0 (still has 24 sticks in it, but the box-as-an-item count is unchanged until the box is empty)
+
+When you sell a full box, both variants decrement appropriately. We track **deconstructed inventory** at the stick level so a partially-sold box doesn't count as a full box on hand.
+
+<Callout type="info" title="Why this matters">
+A lot of POS systems treat boxes and singles as totally separate SKUs. That works until you open a box for the loose-stick humidor and forget to adjust. Then you're selling singles you don't have. Boxpress handles the conversion automatically.
+</Callout>
+
+## Locations
+
+Set up locations at **Operations -> Locations**. Common patterns:
+
+- **Walk-in humidor** — main retail floor
+- **Reserve humidor** — gated, special releases
+- **Online warehouse** — a separate stock for shipping orders
+- **Lounge bar** — for tenants running an attached lounge
+- **Off-site storage** — cold storage, distributor, etc.
+
+Each location has its own count per SKU. When a sale happens, you pick the source location (POS defaults to the local one; online orders default to the online warehouse).
+
+## Stock adjustments
+
+To adjust stock manually, go to **Operations -> Inventory -> [SKU] -> Adjust**. Reasons:
+
+- **Received from supplier** — increment, log the PO.
+- **Damaged** — decrement, log a reason.
+- **Transferred** — between locations, both decrement and increment.
+- **Found** — count was wrong; increment without a PO. Use sparingly.
+- **Lost** — count was wrong; decrement. Same.
+
+Every adjustment is logged with user, timestamp, and reason. You can pull the audit trail at **Reports -> Inventory adjustments**.
+
+## Cycle counts
+
+Run a cycle count at **Operations -> Cycle count**. Pick a location and a SKU subset (or all). Boxpress prints a count sheet; you walk the humidor and enter actuals. Variances appear as an audit-trail entry; you decide accept or recount.

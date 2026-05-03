@@ -1,0 +1,10 @@
+{
+  "title": "Troubleshooting",
+  "icon": "troubleshooting",
+  "order": 7,
+  "description": "Healthcheck failures, deployment errors, and common gotchas.",
+  "articles": [
+    { "slug": "healthcheck-failures", "title": "Healthcheck failures" },
+    { "slug": "deployment-errors", "title": "Deployment errors" }
+  ]
+}

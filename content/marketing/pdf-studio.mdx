@@ -1,0 +1,52 @@
+---
+title: PDF Studio for brand marketing
+description: Build branded one-pagers, line sheets, and rep visit collateral with live preview and SKU autofill.
+category: Marketing
+lastUpdated: "2026-05-03"
+order: 3
+---
+
+# PDF Studio for brand marketing
+
+PDF Studio is the in-app editor for branded marketing PDFs: line sheets, sell sheets, rep visit packets, drop announcements. You pick a template, pull SKUs from your catalog, and the PDF renders live in your brand colors.
+
+## Open the studio
+
+Marketing -> PDF Studio.
+
+Templates we ship today:
+
+- **Brand line sheet** — full catalog, vitola, MSRP, wholesale price
+- **Single sell sheet** — one cigar, hero shot, story, score, Proof Points
+- **Rep visit packet** — for traveling sales reps, multi-page with brand intro, current allocations, sample box checklist
+- **Drop announcement** — limited release, countdown, allocation rules
+- **Event invitation** — printable invite, QR code to the event page
+- **Trade show booth deck** — wall-format, large type, photo-heavy
+
+You can also start from a blank canvas and build your own.
+
+## How it renders
+
+PDF Studio uses headless Chromium to render HTML+CSS to PDF. Anything that works on the storefront works here, including:
+
+- Web fonts (Cormorant, Source Serif, Inter, or any Google font)
+- Brand colors via CSS variables
+- Proof Points blocks
+- SKU autofill (drop a SKU, get the cigar's hero image, name, score, and Proof Points)
+- QR codes to storefront pages, RSVP forms, drop pages
+
+<Callout type="tip" title="Vector everything">
+Use SVG for logos and icons. PDFs zoom freely; raster logos pixelate fast at print resolution. We auto-optimize for print at 300dpi.
+</Callout>
+
+## Live preview
+
+The right side of the studio shows a live preview. Edit the left, see the right update within a second. This is much faster than the Adobe-then-export loop.
+
+## Export
+
+Hit **Export PDF** for download. Or **Send to print partner** if you've connected a print fulfillment partner (Mimeo, Vistaprint Pro). Boxpress ships the file with your shipping address pre-filled.
+
+## Brand kits
+
+If you manage multiple brands or sub-brands, save brand kits at **Settings -> Brand kits**. Each kit holds a logo set, color tokens, and font choice. PDF Studio prompts which kit to use on every new doc.

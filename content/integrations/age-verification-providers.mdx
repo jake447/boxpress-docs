@@ -1,0 +1,45 @@
+---
+title: Age verification providers
+description: Compare AgeChecker, Veratad, and AgeID, and pick the right verifier for your store.
+category: Integrations
+lastUpdated: "2026-05-03"
+order: 5
+---
+
+# Age verification providers
+
+Boxpress integrates with three age verification providers. This page goes deeper on the differences so you can pick the right one. For the basic setup, see [Age verification setup](/docs/compliance/age-verification).
+
+## At a glance
+
+| Provider | Cost per check | UX | Best for |
+|---|---|---|---|
+| AgeChecker.net | $0.10 | Re-prompt on every order | Lowest-AOV shops, occasional online sales |
+| Veratad | $0.18 | Reusable token, 30-day | Mid-AOV shops, regular online repeat customers |
+| AgeID | $0.30 | Reusable token, 1-year | High-AOV brands, drops with high repeat purchase |
+
+## AgeChecker.net
+
+The cheapest. Hits LexisNexis, Acxiom, and a few smaller bureaus. The downside is the verification doesn't persist; the customer re-verifies on every order. For a customer who buys monthly, that's 12 verifications a year and 12 chances to abandon checkout.
+
+Good fit if your online business is occasional or low-AOV.
+
+## Veratad
+
+The middle option. Decent data sources, plus the verification token is reusable for 30 days, which means a returning customer in that window doesn't re-verify. Cuts repeat-purchase friction substantially.
+
+Most shops we set up use Veratad. It's the best balance.
+
+## AgeID
+
+The premium option. Token reusable for a full year, multi-bureau lookup, and an in-house manual review team that turns soft fails in under 4 hours. Plus a co-marketing thing where AgeID-verified customers get a small badge in your storefront UI that signals "this is a serious operation."
+
+Worth it if your AOV is over $200 or you do drops where you can't afford friction.
+
+<Callout type="info" title="Switching providers is reversible">
+You can switch providers any time at Settings -> Compliance -> Age verification provider. Existing verifications stay logged but new ones go through the new provider. There's no data loss either way.
+</Callout>
+
+## What none of them do
+
+None of these providers stamp your packages with "Tobacco Inside, ID Required." That's the carrier's adult-signature service code (USPS Adult Signature, UPS Adult Signature Required, FedEx Adult Signature Required). Boxpress requests the carrier service automatically; the provider just checks the cardholder.

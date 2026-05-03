@@ -1,0 +1,54 @@
+---
+title: Wholesale portal
+description: Sell to retailers at wholesale pricing with their own login, MAP enforcement, and net terms.
+category: Selling
+lastUpdated: "2026-05-03"
+order: 3
+---
+
+# Wholesale portal
+
+The wholesale portal is a separate storefront, gated behind a login, that shows your wholesale price list. Retailers see only the products they're approved to buy, at the prices you set per account.
+
+This is the right place to land if you're a brand selling to shops, or a shop with a side hustle distributing to lounges.
+
+## Approving retailers
+
+Retailers apply through `wholesale.yourshop.boxpress.io/apply`. The application captures business name, EIN, tobacco license number, ship-to address, and the buyer's name and email.
+
+You review at **Wholesale → Pending applications**. Approve, reject, or request more info (typically a copy of their license).
+
+<Callout type="warning" title="Verify the license before approving">
+You're legally responsible for selling only to licensed retailers. Boxpress checks state license registries where APIs exist (Florida, Texas, North Carolina), but most states require manual verification. Don't approve on vibes.
+</Callout>
+
+## Pricing tiers
+
+Wholesale accounts are assigned a **tier** (Bronze, Silver, Gold, Custom). Each tier has a price multiplier and minimum order value:
+
+- **Bronze** — 25% off MSRP, $250 minimum
+- **Silver** — 30% off MSRP, $1,000 minimum
+- **Gold** — 35% off MSRP, $5,000 minimum
+- **Custom** — per-account pricing, you set everything
+
+Tiers are set at **Wholesale → Settings → Tiers**. You can also override pricing per account or per product.
+
+## MAP enforcement
+
+Minimum Advertised Price is the sword that brands wield. If a retailer advertises below MAP, you can suspend their account from the wholesale portal with one click. Boxpress logs the violation for the brand's records.
+
+## Net terms
+
+By default, wholesale orders charge a card on file. To enable net terms (Net 15, Net 30, Net 60):
+
+<Steps>
+<Step title="Enable terms on the account">
+Wholesale -> Accounts -> [retailer] -> Terms. Set the term length and credit limit.
+</Step>
+<Step title="Send the credit application">
+We auto-generate a credit app PDF; the retailer signs and returns it. Save it to the account's documents.
+</Step>
+<Step title="Invoice on order">
+When the retailer places an order, Boxpress generates an invoice instead of charging. The invoice is due per the term, and we send dunning emails on day 1, 7, and 14 past due.
+</Step>
+</Steps>

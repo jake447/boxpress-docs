@@ -1,0 +1,55 @@
+---
+title: OTP tax filings
+description: Calculate, collect, and remit Other Tobacco Products tax for every state you sell into.
+category: Compliance
+lastUpdated: "2026-05-03"
+order: 3
+---
+
+# OTP tax filings
+
+Every state taxes Other Tobacco Products (cigars, pipe tobacco, snuff) differently. Some tax wholesale price, some tax retail price, some have a per-unit floor, some have a max cap per cigar. Boxpress applies the right rate at checkout and rolls everything into a monthly remittance file.
+
+## How OTP tax works
+
+OTP tax is **on top of** sales tax. A $20 cigar in Texas pays:
+
+- 8.25% Texas sales tax = $1.65
+- 1.22 cents per 10 cigars under \$1 + 1 cent per cigar over \$1 (varies) = ~$0.20
+- Total: $1.85 in tax on a $20 cigar
+
+In Pennsylvania, cigars are tax-free at the OTP level. In Washington, the OTP tax can exceed 95% of the wholesale price. Every state is its own animal.
+
+Boxpress maintains the rate table for all 50 states and updates it within 7 days of any rate change.
+
+## Configure your states
+
+Settings -> Compliance -> OTP tax.
+
+For each state where you have nexus (physical or economic), you must:
+
+- Have a tobacco license (state-specific; we link to the right portal)
+- Provide your OTP permit number
+- Choose your filing frequency (monthly is most common; some small sellers can file quarterly)
+
+Once you add a state, Boxpress applies that state's OTP tax to every order shipped there.
+
+<Callout type="info" title="Nexus is sticky">
+Once you sell into a state, you generally have economic nexus and a perpetual filing obligation. Don't add a state casually. Confirm with a tax pro before opting in.
+</Callout>
+
+## Generate the monthly file
+
+Compliance -> OTP filings -> Generate.
+
+Pick the month and the state. Boxpress generates the state-specific form (most states have a unique CSV or XLSX schema). Download, review, submit through the state's portal.
+
+For Texas, Florida, and California, we can pre-fill the state's online form via API, and you only have to confirm and submit.
+
+## Retain the records
+
+OTP filings are part of your audit trail. The IRS won't audit them, but state tax authorities do, and they can pull records going back 7 years. Boxpress stores everything in **Compliance -> OTP -> Archive**.
+
+## Reconciliation
+
+At the end of every month, run **Reports -> OTP collected vs. owed**. This compares what Boxpress collected at checkout to what each state's filing says you owe. A small variance (under $10) is normal due to rounding; larger variances mean either a rate update we missed or a config issue, and you should reach out to support.

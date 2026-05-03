@@ -1,0 +1,11 @@
+{
+  "title": "Getting Started",
+  "icon": "rocket",
+  "order": 1,
+  "description": "Get from zero to your first sale on Boxpress.",
+  "articles": [
+    { "slug": "first-login", "title": "Your first login" },
+    { "slug": "configure-brand", "title": "Configure your brand" },
+    { "slug": "add-first-products", "title": "Add your first products" }
+  ]
+}

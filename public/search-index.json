@@ -1,0 +1,170 @@
+[
+  {
+    "href": "/docs/compliance/age-verification",
+    "title": "Age verification setup",
+    "description": "Configure age gates for online and POS, pick a verification provider, and stay legal in every state you ship to.",
+    "category": "Compliance",
+    "excerpt": "Selling tobacco online requires real age verification, not a \"click yes if you're 21\" checkbox. Boxpress wires you to one of three certified providers and runs the check at order placement. This guide walks the setup."
+  },
+  {
+    "href": "/docs/compliance/pact-act",
+    "title": "PACT Act filings",
+    "description": "File the monthly PACT Act report with every state you ship to. Boxpress generates the file; you submit.",
+    "category": "Compliance",
+    "excerpt": "The Prevent All Cigarette Trafficking Act (PACT Act) requires anyone shipping tobacco across state lines to file a monthly report with the destination state's tax authority. The report lists every shipment: who you shipped to, what was in the package, and the value."
+  },
+  {
+    "href": "/docs/compliance/otp-filings",
+    "title": "OTP tax filings",
+    "description": "Calculate, collect, and remit Other Tobacco Products tax for every state you sell into.",
+    "category": "Compliance",
+    "excerpt": "Every state taxes Other Tobacco Products (cigars, pipe tobacco, snuff) differently. Some tax wholesale price, some tax retail price, some have a per-unit floor, some have a max cap per cigar. Boxpress applies the right rate at checkout and rolls everything into a monthly remittance file."
+  },
+  {
+    "href": "/docs/compliance/license-tracking",
+    "title": "License tracking",
+    "description": "Keep every state and federal tobacco license current, with renewal reminders 90 days out.",
+    "category": "Compliance",
+    "excerpt": "Tobacco sellers carry a stack of licenses: federal (TTB or FDA registration), state (one per state where you have nexus), local (city or county business permits), and sometimes specialty (Lounge license, Cigar bar permit). Boxpress tracks them all so nothing expires on your watch."
+  },
+  {
+    "href": "/docs/getting-started/first-login",
+    "title": "Your first login",
+    "description": "Sign into Boxpress for the first time, set up two-factor auth, and orient yourself in the admin.",
+    "category": "Getting Started",
+    "excerpt": "Welcome to Boxpress. This guide walks you through your first login, gets two-factor authentication turned on, and shows you what each section of the admin does. Plan on about ten minutes start to finish."
+  },
+  {
+    "href": "/docs/getting-started/configure-brand",
+    "title": "Configure your brand",
+    "description": "Upload your logo, pick brand colors, set typography, and choose a storefront layout that matches your shop.",
+    "category": "Getting Started",
+    "excerpt": "Boxpress storefronts are themed per tenant. You bring a logo, two colors, and a font choice; we render every customer-facing surface (online store, wholesale portal, lounge map, email receipts) in those marks. This guide takes about fifteen minutes."
+  },
+  {
+    "href": "/docs/getting-started/add-first-products",
+    "title": "Add your first products",
+    "description": "Create cigar products with vitola, wrapper, country of origin, and box-versus-single pricing.",
+    "category": "Getting Started",
+    "excerpt": "Cigar products are not Shopify t-shirts. You sell singles, fivers, and boxes of the same blend at different prices and tax treatments. Boxpress treats every cigar as a parent SKU with up to three child variants (single, 5-pack, box). This guide shows you how to set one up."
+  },
+  {
+    "href": "/docs/integrations/mapbox",
+    "title": "Mapbox (lounge maps)",
+    "description": "Wire your Mapbox account to power the public lounge map and rep visit routing.",
+    "category": "Integrations",
+    "excerpt": "Boxpress uses Mapbox for any rendered map: the public lounge directory, the brand portal's \"find a retailer\" map, and the internal rep visit routing tool. You bring a Mapbox account; we use your token."
+  },
+  {
+    "href": "/docs/integrations/resend",
+    "title": "Resend (transactional email)",
+    "description": "Configure Resend for receipts, shipping notifications, low-stock alerts, and event RSVPs.",
+    "category": "Integrations",
+    "excerpt": "Boxpress sends transactional email through Resend by default. You bring an API key and a verified sending domain; we handle the rest."
+  },
+  {
+    "href": "/docs/integrations/fluidpay",
+    "title": "FluidPay (payment processing)",
+    "description": "Connect FluidPay for in-person and online card processing on tobacco-friendly rails.",
+    "category": "Integrations",
+    "excerpt": "FluidPay is the only payment processor we recommend for tobacco. Stripe, Square, PayPal, and Shopify Payments all prohibit tobacco in their TOS and shut down accounts on detection. FluidPay processes tobacco openly and has the merchant agreements to back it up."
+  },
+  {
+    "href": "/docs/integrations/stripe-billing",
+    "title": "Stripe (SaaS billing)",
+    "description": "Stripe handles your Boxpress subscription itself. You don't run cigar sales through Stripe.",
+    "category": "Integrations",
+    "excerpt": "Boxpress uses Stripe to bill us, not your customers. Your monthly Boxpress subscription, hardware purchases, and add-on services run through Stripe. Your cigar sales go through FluidPay."
+  },
+  {
+    "href": "/docs/integrations/age-verification-providers",
+    "title": "Age verification providers",
+    "description": "Compare AgeChecker, Veratad, and AgeID, and pick the right verifier for your store.",
+    "category": "Integrations",
+    "excerpt": "Boxpress integrates with three age verification providers. This page goes deeper on the differences so you can pick the right one. For the basic setup, see [Age verification setup](/docs/compliance/age-verification)."
+  },
+  {
+    "href": "/docs/marketing/proof-points",
+    "title": "Proof Points workflows",
+    "description": "Capture customer reviews, brand testimonials, and lounge moments as Proof Points you can reuse anywhere.",
+    "category": "Marketing",
+    "excerpt": "A Proof Point is anything that demonstrates your brand is real and beloved: a customer review, a photo of someone smoking your cigar, a press mention, an event recap. Boxpress captures them in one library and lets you stamp them onto any storefront, PDF, or email."
+  },
+  {
+    "href": "/docs/marketing/events",
+    "title": "Lounge events and RSVPs",
+    "description": "Run cigar dinners, brand nights, and herf events with RSVPs, capacity caps, and post-event Proof Points.",
+    "category": "Marketing",
+    "excerpt": "Events are how lounges fill seats and brands seed loyalty. Boxpress treats events as a first-class object with capacity caps, RSVP collection, ticket pricing, and post-event Proof Points capture."
+  },
+  {
+    "href": "/docs/marketing/pdf-studio",
+    "title": "PDF Studio for brand marketing",
+    "description": "Build branded one-pagers, line sheets, and rep visit collateral with live preview and SKU autofill.",
+    "category": "Marketing",
+    "excerpt": "PDF Studio is the in-app editor for branded marketing PDFs: line sheets, sell sheets, rep visit packets, drop announcements. You pick a template, pull SKUs from your catalog, and the PDF renders live in your brand colors."
+  },
+  {
+    "href": "/docs/operations/inventory",
+    "title": "Inventory management",
+    "description": "Track cigar inventory across humidors, locations, and box-versus-single counts without losing your mind.",
+    "category": "Operations",
+    "excerpt": "Boxpress tracks inventory at three levels: product (the SKU), variant (single, 5-pack, box), and location (humidor, off-site warehouse, lounge bar). Stock counts roll up automatically; you only ever adjust at the location level."
+  },
+  {
+    "href": "/docs/operations/suppliers",
+    "title": "Suppliers and purchase orders",
+    "description": "Manage your supplier relationships, draft purchase orders, and receive against them when the box arrives.",
+    "category": "Operations",
+    "excerpt": "A supplier in Boxpress is anyone you buy from: distributors (Phillips & King, House of Oxford), brands direct (Padron, Arturo Fuente), or your own brand if you self-distribute. Operations -> Suppliers."
+  },
+  {
+    "href": "/docs/operations/low-stock-alerts",
+    "title": "Low-stock alerts",
+    "description": "Get notified before you run out of a popular cigar, with thresholds and per-SKU overrides.",
+    "category": "Operations",
+    "excerpt": "Boxpress sends a daily low-stock email at 7am local time listing every SKU under its threshold. You can also slack-webhook the alerts or have them appear in the admin dashboard."
+  },
+  {
+    "href": "/docs/selling/pos",
+    "title": "Point of sale (POS)",
+    "description": "Run the in-store register on Boxpress: scan a humidor, take payment, hand off the bag.",
+    "category": "Selling",
+    "excerpt": "The Boxpress POS runs in any modern browser, on a tablet, or on a dedicated 15-inch terminal. There is no native app to install. Open https://yourshop.boxpress.io/pos, sign in with a register PIN, and start ringing."
+  },
+  {
+    "href": "/docs/selling/online-store",
+    "title": "Online storefront",
+    "description": "Configure shipping zones, age-gate the homepage, and accept orders online without getting deplatformed.",
+    "category": "Selling",
+    "excerpt": "Your storefront lives at yourshop.boxpress.io by default. You can map a custom domain (shop.yourname.com) at any time from Settings → Domain."
+  },
+  {
+    "href": "/docs/selling/wholesale-portal",
+    "title": "Wholesale portal",
+    "description": "Sell to retailers at wholesale pricing with their own login, MAP enforcement, and net terms.",
+    "category": "Selling",
+    "excerpt": "The wholesale portal is a separate storefront, gated behind a login, that shows your wholesale price list. Retailers see only the products they're approved to buy, at the prices you set per account."
+  },
+  {
+    "href": "/docs/selling/drops-and-allocation",
+    "title": "Drops and allocation",
+    "description": "Run a limited cigar release with allocation rules, queue, and customer-fair purchase limits.",
+    "category": "Selling",
+    "excerpt": "A drop is a scheduled release of limited inventory at a specific time. Think a 200-box run of a small-batch cigar that opens at noon Friday. Boxpress treats drops as a first-class object so you don't have to fake it with a regular product."
+  },
+  {
+    "href": "/docs/troubleshooting/healthcheck-failures",
+    "title": "Healthcheck failures",
+    "description": "Diagnose and fix Boxpress healthcheck failures across web, database, payment, and email surfaces.",
+    "category": "Troubleshooting",
+    "excerpt": "Boxpress runs synthetic healthchecks every 60 seconds against every tenant. The dashboard at Settings -> System health shows the last 24 hours. When something goes red, here's how to debug."
+  },
+  {
+    "href": "/docs/troubleshooting/deployment-errors",
+    "title": "Deployment errors",
+    "description": "Common Boxpress deployment errors and how to fix them, from build failures to env var misconfigurations.",
+    "category": "Troubleshooting",
+    "excerpt": "This page is for tenants on self-hosted Boxpress. Most users are on managed hosting and never see these errors. If you see an error here, you're either operating your own deploy or our managed pipeline hit an edge case worth flagging."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "title": "Integrations",
+  "icon": "plug",
+  "order": 6,
+  "description": "Mapbox, Resend, FluidPay, Stripe, and age-verification providers.",
+  "articles": [
+    { "slug": "mapbox", "title": "Mapbox (lounge maps)" },
+    { "slug": "resend", "title": "Resend (transactional email)" },
+    { "slug": "fluidpay", "title": "FluidPay (payment processing)" },
+    { "slug": "stripe-billing", "title": "Stripe (SaaS billing)" },
+    { "slug": "age-verification-providers", "title": "Age verification providers" }
+  ]
+}

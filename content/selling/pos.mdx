@@ -1,0 +1,51 @@
+---
+title: Point of sale (POS)
+description: "Run the in-store register on Boxpress: scan a humidor, take payment, hand off the bag."
+category: Selling
+lastUpdated: "2026-05-03"
+order: 1
+---
+
+# Point of sale (POS)
+
+The Boxpress POS runs in any modern browser, on a tablet, or on a dedicated 15-inch terminal. There is no native app to install. Open `https://yourshop.boxpress.io/pos`, sign in with a register PIN, and start ringing.
+
+## Hardware we support
+
+- **Tablet** — iPad (10-inch or larger) running Safari, or any Android tablet running Chrome.
+- **Terminal** — Boxpress-issued 15-inch all-in-one with cash drawer, receipt printer, and barcode scanner. We bundle these for $1,200 per unit.
+- **Card reader** — FluidPay's PAX A920 Pro is the only certified terminal today. Other PAX models work but are unsupported.
+
+## Take a sale
+
+The flow is the standard cigar shop walk-up:
+
+<Steps>
+<Step title="Scan or search">
+Scan the cigar's barcode (we print SKUs on humidor shelf tags) or type the first three letters of the cigar name. Tap to add to cart.
+</Step>
+<Step title="Choose variant">
+If you scanned a single, you sell a single. If the customer wants a five-pack, tap the variant chip in the cart row.
+</Step>
+<Step title="Apply discount or member pricing">
+Loyalty members are auto-recognized when their phone is scanned. Manual discounts require a manager PIN if over 10 percent.
+</Step>
+<Step title="Take payment">
+Tap **Pay**. Choose Card, Cash, House Account, or Gift Card. Boxpress sends the amount to the FluidPay terminal; the customer taps or swipes.
+</Step>
+<Step title="Receipt">
+Print, email, text, or skip. Boxpress saves the order regardless of receipt choice.
+</Step>
+</Steps>
+
+## Cash drawer and reconciliation
+
+At end of day, run **POS → Close register**. Boxpress shows the expected cash on hand vs. what you count, prints a Z-report, and rolls the next day automatically. Discrepancies over $5 require a manager PIN to confirm.
+
+## Offline mode
+
+If the internet drops mid-transaction, the POS queues the sale locally and syncs when the connection returns. Card payments cannot be processed offline; we'll prompt you to take cash or hold the sale.
+
+<Callout type="warning" title="OTP tax is applied at the POS">
+Walk-in sales still get OTP tax based on your shop's location. Out-of-state customers buying in person pay your local rate; PACT Act applies to shipped orders only.
+</Callout>

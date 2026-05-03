@@ -1,0 +1,12 @@
+{
+  "title": "Selling",
+  "icon": "cart",
+  "order": 2,
+  "description": "POS, online store, wholesale, drops, and allocation.",
+  "articles": [
+    { "slug": "pos", "title": "Point of sale (POS)" },
+    { "slug": "online-store", "title": "Online storefront" },
+    { "slug": "wholesale-portal", "title": "Wholesale portal" },
+    { "slug": "drops-and-allocation", "title": "Drops and allocation" }
+  ]
+}

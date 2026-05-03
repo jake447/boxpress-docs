@@ -1,0 +1,54 @@
+---
+title: License tracking
+description: Keep every state and federal tobacco license current, with renewal reminders 90 days out.
+category: Compliance
+lastUpdated: "2026-05-03"
+order: 4
+---
+
+# License tracking
+
+Tobacco sellers carry a stack of licenses: federal (TTB or FDA registration), state (one per state where you have nexus), local (city or county business permits), and sometimes specialty (Lounge license, Cigar bar permit). Boxpress tracks them all so nothing expires on your watch.
+
+## Add a license
+
+Compliance -> Licenses -> Add license.
+
+Required fields:
+
+- **Type** — Federal (FDA, TTB), State (per state), Local (city/county), Specialty
+- **Issuing authority** — name of the agency
+- **License number** — exactly as printed
+- **Issue date** and **expiration date**
+- **Renewal lead time** — typically 30, 60, or 90 days; varies by authority
+- **Document upload** — PDF of the actual license
+
+## Renewal reminders
+
+Boxpress emails the responsible person 90, 60, 30, and 7 days before expiration. The 7-day reminder also escalates to the account owner.
+
+You can route reminders to different people per license at the license level. (Federal goes to the compliance officer; local goes to the store manager.)
+
+<Callout type="warning" title="Some licenses take 60+ days to renew">
+Texas tobacco distributor license renewals can take 60-90 days because the state runs a background check on new owners. Don't rely on the 30-day reminder; start the renewal at the 90-day mark.
+</Callout>
+
+## Display on storefront and PO
+
+You can opt to display your license number on:
+
+- The storefront footer (good for trust signals)
+- Wholesale invoices and purchase orders (some states require it)
+- Outbound shipping labels (PACT Act compliance)
+
+Configure at **Settings -> Compliance -> License display**.
+
+## Multi-state operators
+
+If you sell into multiple states, you'll often hold:
+
+- One **federal** registration (FDA, applicable to all manufacturers and importers)
+- One **state distributor license** per state where you ship
+- Optionally a **state retail license** per state where you have a brick-and-mortar
+
+Boxpress's nexus dashboard at **Compliance -> Nexus** flags states where you've been collecting OTP tax but lack a current license. Always lance these as fast as you can.

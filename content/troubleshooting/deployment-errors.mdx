@@ -1,0 +1,81 @@
+---
+title: Deployment errors
+description: Common Boxpress deployment errors and how to fix them, from build failures to env var misconfigurations.
+category: Troubleshooting
+lastUpdated: "2026-05-03"
+order: 2
+---
+
+# Deployment errors
+
+This page is for tenants on self-hosted Boxpress. Most users are on managed hosting and never see these errors. If you see an error here, you're either operating your own deploy or our managed pipeline hit an edge case worth flagging.
+
+## Build failures
+
+### `Module not found: cant resolve 'X'`
+
+A dependency is in `package.json` but didn't install. Common cause: lockfile mismatch between local and CI.
+
+Fix: `rm -rf node_modules package-lock.json && npm install` locally, commit the new lockfile, redeploy.
+
+### `Type error: Property 'X' does not exist on type 'Y'`
+
+TypeScript caught a type mismatch. We treat type errors as build failures.
+
+Fix: run `npx tsc --noEmit` locally to reproduce. The error message has the file and line.
+
+### `Out of memory during build`
+
+The Next.js build is memory-hungry, especially with large MDX content trees. Default builds need ~2 GB.
+
+Fix on Railway: set `NODE_OPTIONS=--max-old-space-size=4096` in env vars and redeploy.
+
+## Runtime errors
+
+### `Database connection refused`
+
+The app can't reach Postgres. Check your `DATABASE_URL` env var matches what's in your hosting provider. On Railway, use the auto-injected `${{Postgres.DATABASE_URL}}` reference.
+
+### `FluidPay 401 Unauthorized`
+
+API credentials are wrong or rotated.
+
+Fix: confirm `FLUIDPAY_API_KEY` and `FLUIDPAY_MERCHANT_ID` env vars match your FluidPay dashboard. Watch for trailing whitespace.
+
+### `Resend 422 sending domain not verified`
+
+You set `RESEND_FROM_EMAIL` to a domain that isn't verified in Resend.
+
+Fix: either verify the domain in Resend (check DNS records) or change `RESEND_FROM_EMAIL` to a verified one.
+
+## Environment variables
+
+The full required env var list:
+
+```
+DATABASE_URL=postgres://...
+NEXTAUTH_SECRET=<random 32+ chars>
+NEXTAUTH_URL=https://yourshop.boxpress.io
+
+FLUIDPAY_API_KEY=...
+FLUIDPAY_MERCHANT_ID=...
+FLUIDPAY_ENV=production
+
+RESEND_API_KEY=re_...
+RESEND_FROM_EMAIL=noreply@boxpress.yourname.com
+
+MAPBOX_TOKEN=pk.eyJ1...
+
+AGE_VERIFICATION_PROVIDER=veratad
+AGE_VERIFICATION_API_KEY=...
+```
+
+Missing any of these will fail healthchecks for that subsystem.
+
+<Callout type="warning" title="Never commit secrets">
+Use your hosting provider's env var manager. Never put secrets in `.env` and commit it. Boxpress's `.gitignore` excludes `.env*` but check your fork.
+</Callout>
+
+## Still stuck?
+
+Email `support@boxpress.io` with: error message, the last 50 lines of build/runtime logs, and your tenant slug. Include the deployment ID if you have one.

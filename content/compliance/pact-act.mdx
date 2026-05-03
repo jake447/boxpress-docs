@@ -1,0 +1,62 @@
+---
+title: PACT Act filings
+description: File the monthly PACT Act report with every state you ship to. Boxpress generates the file; you submit.
+category: Compliance
+lastUpdated: "2026-05-03"
+order: 2
+---
+
+# PACT Act filings
+
+The Prevent All Cigarette Trafficking Act (PACT Act) requires anyone shipping tobacco across state lines to file a monthly report with the destination state's tax authority. The report lists every shipment: who you shipped to, what was in the package, and the value.
+
+Boxpress generates the file. You submit it. This guide walks both halves.
+
+## Who has to file
+
+If you ship even one cigar across state lines, you file. There is no de minimis. A single $30 sampler going from Florida to Georgia triggers a Georgia PACT filing for that month.
+
+The filing is **monthly**, due by the 10th of the following month. Late filings carry per-shipment penalties that add up fast.
+
+## What's in the file
+
+Each row in the report contains:
+
+- Recipient name and full address
+- Recipient date of birth (from age verification)
+- Date shipped, carrier, tracking number
+- Brand, quantity, and total value of each item
+- Your seller info and tobacco license number
+
+States accept the file in their own format. Most use a CSV variant; California wants XML; Texas wants both.
+
+## Generate the report
+
+<Steps>
+<Step title="Navigate to PACT Act reports">
+Compliance -> PACT Act -> Generate report.
+</Step>
+<Step title="Pick the month and states">
+Default is "last full month, all states with shipments." You can narrow if needed.
+</Step>
+<Step title="Boxpress generates per-state files">
+Each file is named `[state]-[month].csv` (or .xml for the states that demand it). Download the bundle as a zip.
+</Step>
+<Step title="Submit to each state">
+Each state has its own portal. Boxpress links you straight to the upload form for each state in the bundle. Some accept email submission to a tax bureau address; we include those addresses.
+</Step>
+</Steps>
+
+<Callout type="warning" title="A late PACT filing can shut you down">
+The federal penalty alone is $5,000 per violation, plus per-shipment fines. Multiple states have suspended licenses for repeated late filings. Set a calendar reminder for the 5th of every month and treat it like rent.
+</Callout>
+
+## Auto-submission (where supported)
+
+Florida, Texas, North Carolina, and Pennsylvania accept programmatic submission via API. Boxpress can auto-submit your monthly report on the 5th if you connect the state API at **Settings -> Integrations -> [state tax authority]**.
+
+For all other states, you submit manually. We're working on more API integrations as states open them up.
+
+## Retention
+
+Keep your monthly reports and submission confirmations for at least 4 years. Boxpress stores them in **Compliance -> PACT Act -> Archive** indefinitely.
